@@ -1,0 +1,48 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f6fb; color: #17263e; font: 16px/1.5 "Segoe UI", Arial, sans-serif; }
+.wrap { width: min(1056px, 92%); margin: auto; }
+header { background: white; border-bottom: 1px solid #dfe6f0; }
+.bar, strong, .local, button, .examples { display: flex; align-items: center; gap: 10px; }
+.bar { height: 74px; justify-content: space-between; }
+strong { font-size: 22px; letter-spacing: -.7px; }
+strong svg { width: 36px; }
+.local { color: #475b70; font-size: 14px; }
+.local::before { content: ""; width: 8px; height: 8px; background: #17a577; border-radius: 50%; box-shadow: 0 0 0 4px #e6f7f1; }
+h1 { margin: 46px 0 8px; font-size: clamp(27px, 4vw, 37px); letter-spacing: -1.2px; line-height: 1.18; }
+p { color: #586a83; margin: 0; }
+.workspace { display: grid; grid-template-columns: 1.32fr 1fr; gap: 24px; margin: 30px 0 40px; }
+section { min-width: 0; padding: 28px; background: white; border: 1px solid #dee5ef; border-radius: 18px; box-shadow: 0 4px 14px #263e6606; }
+h2 { font-size: 21px; margin: 0 0 20px; letter-spacing: -.5px; }
+#drop { position: relative; display: grid; place-items: center; height: 320px; background: #f7faff; border: 2px dashed #bbcee9; border-radius: 13px; overflow: hidden; }
+#drop:hover, #drop.over, #drop:focus-within { border-color: #215de8; background: #eff5ff; }
+#photo { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; opacity: 0; z-index: 1; }
+#empty { text-align: center; font-size: 15px; color: #5b6d84; }
+b, small { display: block; }
+b { color: #243650; font-size: 18px; margin: 12px 0 4px; }
+small { margin-top: 12px; }
+u { color: #1958db; font-weight: 600; text-underline-offset: 3px; }
+#preview { position: absolute; width: 100%; height: 100%; object-fit: contain; background: #17263e; }
+#filename { position: absolute; bottom: 10px; max-width: 90%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: #101c30de; color: white; font-size: 13px; border-radius: 6px; padding: 5px 10px; }
+button, #number { font: inherit; width: 100%; border: 1px solid #cfdaea; border-radius: 10px; }
+button { justify-content: center; height: 46px; cursor: pointer; background: white; font-weight: 600; color: #2257c7; }
+button svg { width: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+button:hover:enabled { background: #eef4ff; border-color: #9ab6ef; }
+button:disabled { cursor: default; color: #7a8aa0; background: #f6f8fb; }
+.primary { height: 50px; margin-top: 20px; background: #225de8; color: white; border: 0; }
+.primary:hover:enabled { background: #184bc3; }
+#error:not(:empty) { color: #b12831; margin-top: 12px; font-size: 14px; }
+label[for] { font-size: 14px; font-weight: 600; }
+#number { padding: 0 14px; height: 56px; margin: 7px 0 12px; font: 600 21px Consolas, monospace; color: #17263e; }
+#number::placeholder { font: 16px "Segoe UI", sans-serif; color: #78889e; }
+.note { font-size: 14px; margin: 15px 0 22px; }
+h3 { border-top: 1px solid #e1e7f0; padding-top: 19px; margin: 0 0 12px; font-size: 15px; }
+.examples button { flex: 1; flex-direction: column; height: auto; padding: 0 0 8px; overflow: hidden; font-size: 14px; color: #30425c; gap: 6px; }
+.examples img { width: 100%; height: 70px; object-fit: cover; }
+@media (max-width: 820px) {
+  .workspace { grid-template-columns: 1fr; gap: 16px; margin-top: 22px; }
+  section { padding: 18px; }
+  #drop { height: 268px; }
+  h1 { margin-top: 28px; }
+  .local, .examples button { font-size: 12px; }
+  .bar { height: 62px; }
+}

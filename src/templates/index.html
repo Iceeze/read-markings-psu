@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЛистСкан — распознавание маркировки</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <strong><svg viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#225de8"/>
+        <path d="M7 14 18 8l11 6-11 6z" fill="white"/>
+        <path d="m7 19 11 6 11-6M7 24l11 6 11-6" fill="none" stroke="white" stroke-width="2"/>
+      </svg>ЛистСкан</strong>
+      <span class="local">Локальный режим</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Распознавание маркировки</h1>
+    <p>Загрузите фотографию стального листа, чтобы определить его номер.</p>
+    <div class="workspace">
+      <section>
+        <h2>Фотография</h2>
+        <label id="drop">
+          <input type="file" id="photo" accept=".jpg,.jpeg,.png" aria-label="Выбрать фото">
+          <span id="empty">
+            <svg viewBox="0 0 160 110" width="146" aria-hidden="true">
+              <defs>
+                <linearGradient id="steel" x2="1" y2=".6">
+                  <stop stop-color="#a8bdd9"/><stop offset=".52" stop-color="#f8fbff"/><stop offset="1" stop-color="#b2c4dd"/>
+                </linearGradient>
+                <g id="sheet">
+                  <path d="M21 45v5l62 26 56-28v-5" fill="#708eb5"/>
+                  <path d="m21 45 56-28 62 26-56 28z" fill="url(#steel)" stroke="#94accb"/>
+                </g>
+              </defs>
+              <use href="#sheet" y="17"/><use href="#sheet" y="8"/><use href="#sheet"/>
+              <path d="M18 30V14h17m90 0h17v16M18 78v16h17m90 0h17V78M11 53h138" fill="none" stroke="#2864ed" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <b>Перетащите фото сюда</b>
+            <span>или <u>выберите файл</u> на компьютере</span>
+            <small>JPG, PNG</small>
+          </span>
+          <img id="preview" alt="Предпросмотр фотографии листа" hidden>
+          <span id="filename" hidden></span>
+        </label>
+        <button id="recognize" class="primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M2 12h20"/></svg>
+          <span>Распознать</span>
+        </button>
+        <div id="error" role="alert"></div>
+      </section>
+      <section>
+        <h2>Результат</h2>
+        <label for="number">Номер листа</label>
+        <input id="number" placeholder="Номер появится здесь" readonly>
+        <button id="copy" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+          <span aria-live="polite">Копировать</span>
+        </button>
+        <p class="note">Сверьте номер с фотографией. При стёртой или обрезанной маркировке возможна ошибка.</p>
+        <h3>Попробуйте на примерах</h3>
+        <div class="examples">
+          <button data-file="mmk.jpg"><img src="/static/mmk.jpg" alt="">ММК</button>
+          <button data-file="ural.jpg"><img src="/static/ural.jpg" alt="">Уральская Сталь</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
